@@ -202,22 +202,22 @@ Git настроен и можно размещать наше приложен�
 
 В файле package.json нашего проекта, нужно указать версии ноды и npm, package.json должен выглядеть так:
 ```javascript
-    {
-      "name": "application-name",
-      "version": "0.0.1",
-      "private": true,
-      "scripts": {
-        "start": "node app"
-      },
-      "dependencies": {
-        "express": "3.0.0beta4",
-        "jade": "*"
-      },
-      "engines": {
-        "node": "0.8.x",
-        "npm": "1.1.x"
-      }
-    }
+{
+  "name": "application-name",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "start": "node app"
+  },
+  "dependencies": {
+    "express": "3.0.0beta4",
+    "jade": "*"
+  },
+  "engines": {
+    "node": "0.8.x",
+    "npm": "1.1.x"
+  }
+}
 ```
 Теперь в корне проекта создаем файл Procfile:
 
@@ -271,16 +271,16 @@ Git настроен и можно размещать наше приложен�
 
 Для того чтобы воспользоваться всеми прелестями, которые нам может предоставить npm (зачем, что это такое  и ссылка), мы создадим в корневой лиректории нашего проекта файлик package.json:
 ```javascript
-    {
-        "name": "node-demo-app"
-      , "version": "0.0.1"
-      , "scripts": {
-        "start": "node server.js"
-      }
-      , "dependencies": {
-        "express": "3.0.1"
-      }
-    }
+{
+    "name": "node-demo-app"
+  , "version": "0.0.1"
+  , "scripts": {
+    "start": "node server.js"
+  }
+  , "dependencies": {
+    "express": "3.0.1"
+  }
+}
 ```
 TODO: Описание полей и ссылка на доки по package.json
 
@@ -294,17 +294,17 @@ TODO: Описание полей и ссылка на доки по package.jso
 
 Основной файл назовем server.js:
 ```javascript
-    var express = require('express')
-      , app = express()
-      , port = process.env.PORT || 3000
-      
-    app.get('/', function (req, res) {
-      res.send('Hello, World!')
-    })
-    
-    app.listen(port, function () {
-      console.log('Listening on port ', port)
-    })
+var express = require('express')
+  , app = express()
+  , port = process.env.PORT || 3000
+  
+app.get('/', function (req, res) {
+  res.send('Hello, World!')
+})
+
+app.listen(port, function () {
+  console.log('Listening on port ', port)
+})
 ```
 Для того, чтобы полюбоваться результатом нашего труда, есть два способа:
 
@@ -354,21 +354,21 @@ Express пока не диктует строгой структуры для ф
 
 О том что такое TDD и зачем нужно писать тесты вы наверняка уже слышали, а если нет, то можете прочитать об этом здесь .... В этом учебнике, для тестирования приложения мы воспользуемся подходом который называется BDD (behavior-driven development). В тестах мы будем описывать предполагаемое поведение приложения. Сами тесты разделим на две категории: integration тесты - они будут имитировать поведение пользователя и тестировать систему целиком, и unit тесты - для тестирования отдельных модулей приложения. В качестве фреймворков мы будем использовать библиотеки Mocha (читается как мокка, кофе-мокка :)), should.js, и supertest. Mocha служит для организации описаний тест-кейсов, should.js предоставляет синтаксис для осуществления различных проверок, а supertest - это надстройка над простеньким http-клиентом, которая позволяет проверять результаты http-запросов. Для подключения библиотек сделаем необходимые изменения в package.json
 ```javascript
-    {
-        "name": "node-demo-app"
-      , "version": "0.0.1"
-      , "scripts": {
-        "start": "node server.js"
-      }
-      , "dependencies": {
-          "express": "3.0.1"
-      }
-      , "devDependencies": {
-          "mocha": "1.7.0"
-        , "should": "1.2.1"
-        , "supertest": "0.4.0"
-      }
-    }
+{
+    "name": "node-demo-app"
+  , "version": "0.0.1"
+  , "scripts": {
+    "start": "node server.js"
+  }
+  , "dependencies": {
+      "express": "3.0.1"
+  }
+  , "devDependencies": {
+      "mocha": "1.7.0"
+    , "should": "1.2.1"
+    , "supertest": "0.4.0"
+  }
+}
 ```
 Зависимости мы разместили в разделе "devDependencies", так как нет никакой необходимости тащить эти библиотеки на продакшн сервер. Для установки библиотек выполняем
 
@@ -381,15 +381,15 @@ Express пока не диктует строгой структуры для ф
 
 В test.js положим такой тест
 ```javascript
-    describe('Truth', function () {
-      it('should be true', function () {
-        true.should.be.true
-      })
-  
-      it('should not be false', function () {
-        true.should.not.be.false
-      })
-    })
+describe('Truth', function () {
+  it('should be true', function () {
+    true.should.be.true
+  })
+
+  it('should not be false', function () {
+    true.should.not.be.false
+  })
+})
 ```
 и запустим его
 
@@ -397,11 +397,11 @@ Express пока не диктует строгой структуры для ф
 
 Вполне естественно, что такой тест пройдет, так что заменим его на что-то неработающее
 ```javascript
-    describe('foo variable', function () {
-      it('should equal bar', function () {
-        foo.should.equal('bar')
-      })
-    })
+describe('foo variable', function () {
+  it('should equal bar', function () {
+    foo.should.equal('bar')
+  })
+})
 ```
 запускаем
 
@@ -409,13 +409,13 @@ Express пока не диктует строгой структуры для ф
 
 и видим, что тесты не прошли, придется чинить код, добавляем объявление переменной
 ```javascript
-    var foo = 'bar'
-    
-    describe('foo variable', function () {
-      it('should equal bar', function () {
-        foo.should.equal('bar')
-      })
-    })
+var foo = 'bar'
+
+describe('foo variable', function () {
+  it('should equal bar', function () {
+    foo.should.equal('bar')
+  })
+})
 ```
 запускаем
 
@@ -438,16 +438,16 @@ Express пока не диктует строгой структуры для ф
 
 Содержимое Makefile:
 ```shell
-    REPORTER=spec
-    TESTS=$(shell find ./tests -type f -name "*.js")
-    
-    test:
-    	@./node_modules/.bin/mocha \
-    		--require should \
-    		--reporter $(REPORTER) \
-    		$(TESTS)
-    		
-    .PHONY: test
+REPORTER=spec
+TESTS=$(shell find ./tests -type f -name "*.js")
+
+test:
+	@./node_modules/.bin/mocha \
+		--require should \
+		--reporter $(REPORTER) \
+		$(TESTS)
+		
+.PHONY: test
 ```
 Обращаю внимание на то, что отступы после названия таска должны быть сделаны табами, а не пробелами. Теперь test-suite можно запускать коммандой
 
@@ -459,38 +459,38 @@ Express пока не диктует строгой структуры для ф
 
 app.js:
 ```javascript
-    var express = require('express')
-      , app = express()
-    
-    // mount routes
-    app.get('/', function (req, res) {
-      res.send('Hello, World!')
-    })
-    
-    module.exports = app
+var express = require('express')
+  , app = express()
+
+// mount routes
+app.get('/', function (req, res) {
+  res.send('Hello, World!')
+})
+
+module.exports = app
 ```
 TODO: Написать про систему модулей в node.js
 
 server.js заменяем на
 ```javascript
-    var app = require(__dirname + '/app')
-    
-    app.listen(3000, function () {
-      console.log('Listening on port ', 3000)
-    })
+var app = require(__dirname + '/app')
+
+app.listen(3000, function () {
+  console.log('Listening on port ', 3000)
+})
 ```
 Для того, чтобы проверить корректность http запроса напишем в test.js следующий код
 ```javascript
-    var request = require('supertest')
-      , app = require(__dirname + '/../app')
-      
-    describe('GET /', function () {
-      it('should contain text "Hello, Express!"', function (done) {
-         request(app)
-           .get('/')
-           .expect(/Hello, Express!/, done)
-      })
-    })
+var request = require('supertest')
+  , app = require(__dirname + '/../app')
+  
+describe('GET /', function () {
+  it('should contain text "Hello, Express!"', function (done) {
+     request(app)
+       .get('/')
+       .expect(/Hello, Express!/, done)
+  })
+})
 ```
 В этом тесте мы проверяем, что сервер отвечает нам строчкой "Hello, Express!". Так как вместо этого сервер отвечает "Hello, World!", тест упадет. Важный момент, на который нужно обратить внимание, запросы к http серверу происходят асинхронно, по-этому нам нужно будет назначить callback на завешение теста. Mocha предоставляет такую возможность с помощью функции done, которую можно опционально передать в функцию с тест-кейсом. Чтобы тест прошел, нужно заменить строчку "Hello, World!" на "Hello, Express!" в файле app.js и выполнить `make test`.
 
@@ -508,29 +508,29 @@ server.js заменяем на
 
 Конечно статические страницы можно сделать по настоящему статическими, то есть разместить файл к примеру index.html со следующим содержанием:
 ```html
-    <!doctype html>
-    <html>
-    <head>
-      <meta charset="utf-8">
-      <title>Hello, World!</title>
-    </head>
-    <body>
-      <h1>Hello, World!</h1>
-    </body>
-    </html>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>Hello, World!</h1>
+</body>
+</html>
 ```
 в директории public, и научить приложение отдавать его как статику. Делается это с помощью добавления строчки `app.use(express.static(__dirname + '/public'))` в app.js
 ```javascript
-    var express = require('express')
-      , app = express()
-      
-    app.use(express.static(__dirname + '/public'))
-      
-    app.get('/', function (req, res) {
-      res.send('Hello, World!')
-    })
-    
-    module.exports = app
+var express = require('express')
+  , app = express()
+  
+app.use(express.static(__dirname + '/public'))
+  
+app.get('/', function (req, res) {
+  res.send('Hello, World!')
+})
+
+module.exports = app
 ```
 Все файлы в директории /public после этого будут отдаваться как статика <http://localhost:3000/index.html>. Но нам это не очень интересно, так что стираем ненужный index.html
 
@@ -547,33 +547,33 @@ server.js заменяем на
 
 pages.js:
 ```javascript
-    var request = require('supertest')
-      , app = require(__dirname + '/../../app')
-      
-    describe('Pages', function () {
-      describe('GET /', function () {
-        it('should redirect to "home"', function (done) {
-          request(app)
-            .get('/')
-            .expect('location', '/home')
-            .expect(302, done)
-        })
-      })
-      
-      describe('GET /home', function () {
-        it('should return status code 200', function (done) {
-          request(app)
-            .get('/home')
-            .expect(200, done)
-        })
-        
-        it('should contain text "Home page"', function (done) {
-          request(app)
-            .get('/home')
-            .expect(/Home page/, done)
-        })
-      })
+var request = require('supertest')
+  , app = require(__dirname + '/../../app')
+  
+describe('Pages', function () {
+  describe('GET /', function () {
+    it('should redirect to "home"', function (done) {
+      request(app)
+        .get('/')
+        .expect('location', '/home')
+        .expect(302, done)
     })
+  })
+  
+  describe('GET /home', function () {
+    it('should return status code 200', function (done) {
+      request(app)
+        .get('/home')
+        .expect(200, done)
+    })
+    
+    it('should contain text "Home page"', function (done) {
+      request(app)
+        .get('/home')
+        .expect(/Home page/, done)
+    })
+  })
+})
 ```
 Тут мы описали такие сценарии:
   
@@ -594,24 +594,24 @@ pages.js:
 
 В этом контроллере создадим экшн, который будет отдавать нам домашнюю страничку приложения
 ```javascript
-    exports.home = function (req, res) {
-      res.send('Home page')
-    }
+exports.home = function (req, res) {
+  res.send('Home page')
+}
 ```
 Теперь подключим контроллер страниц, экшн примонтируем к пути '/home', а для пути '/' настроим редирект на '/home' в app.js
 ```javascript
-    var express = require('express')
-      , app = express()
-      , pages = require(__dirname + '/controllers/pages') 
-      
-    // configuration settings 
-    app.use(express.static(__dirname + '/public'))
-    
-    // mount routes
-    app.get('/', function (req, res) { res.redirect('home') })
-    app.get('/home', pages.home)
-    
-    module.exports = app
+var express = require('express')
+  , app = express()
+  , pages = require(__dirname + '/controllers/pages') 
+  
+// configuration settings 
+app.use(express.static(__dirname + '/public'))
+
+// mount routes
+app.get('/', function (req, res) { res.redirect('home') })
+app.get('/home', pages.home)
+
+module.exports = app
 ```
 Запускаем тесты, если мы все сделали правильно, они должны пройти.
 
@@ -623,22 +623,22 @@ pages.js:
 
 Express в качестве движка дял шаблонизации позоляет подключать разные бибилотеки, такие как ..placeholder.. Мы воспользуемся ejs т.к. как ее синтаксис приближен к html и возможно привычен большинству. Для этого в package.json добавим зависимость "ejs": "0.8.3"
 ```javascript
-    {
-        "name": "node-demo-app"
-      , "version": "0.0.1"
-      , "scripts": {
-        "start": "node server.js"
-      }
-      , "dependencies": {
-          "express": "3.0.1"
-        , "ejs": "0.8.3"
-      }
-      , "devDependencies": {
-          "mocha": "1.7.0"
-        , "should": "1.2.1"
-        , "supertest": "0.4.0"
-      }
-    }
+{
+    "name": "node-demo-app"
+  , "version": "0.0.1"
+  , "scripts": {
+    "start": "node server.js"
+  }
+  , "dependencies": {
+      "express": "3.0.1"
+    , "ejs": "0.8.3"
+  }
+  , "devDependencies": {
+      "mocha": "1.7.0"
+    , "should": "1.2.1"
+    , "supertest": "0.4.0"
+  }
+}
 ```
 И выполним
 
@@ -646,20 +646,20 @@ Express в качестве движка дял шаблонизации поз�
 
 EJS нужно подключить к приложению в app.js
 ```javascript
-    var express = require('express')
-      , app = express()
-      , pages = require(__dirname + '/controllers/pages')
-     
-    // configuration settings 
-    app.set('views', __dirname + '/views')
-    app.set('view engine', 'ejs')
-    app.use(express.static(__dirname + '/public'))
-    
-    // mount routes
-    app.get('/', function (req, res) { res.redirect('home') })
-    app.get('/home', pages.home)
-    
-    module.exports = app
+var express = require('express')
+  , app = express()
+  , pages = require(__dirname + '/controllers/pages')
+ 
+// configuration settings 
+app.set('views', __dirname + '/views')
+app.set('view engine', 'ejs')
+app.use(express.static(__dirname + '/public'))
+
+// mount routes
+app.get('/', function (req, res) { res.redirect('home') })
+app.get('/home', pages.home)
+
+module.exports = app
 ```
 Шаблоны мы будем хранить в директории '/views' с поддиректорией для каждого контроллера и начнем с шаблона для страницы home
 
@@ -668,26 +668,26 @@ EJS нужно подключить к приложению в app.js
 
 В этом файле можно разместить шаблон для странички и использовать переменные, которые туда передаст контроллер, например
 ```html
-    <!doctype html>
-    <html>
-    <head>
-      <meta charset="utf-8">
-      <title><%= title %></title>
-    </head>
-    <body>
-      <h1><%= title %></h1>
-      <p><%= message %></p>
-    </body>
-    </html>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <p><%= message %></p>
+</body>
+</html>
 ```
 В данном случае используются переменные `title` и `message`. И поменяем экшн home в контроллере pages
 ```javascript
-    exports.home = function (req, res) {
-      res.render('pages/home', {
-          title: 'Home page'
-        , message: 'This is the "home" action of "pages" controller'
-      })
-    }
+exports.home = function (req, res) {
+  res.render('pages/home', {
+      title: 'Home page'
+    , message: 'This is the "home" action of "pages" controller'
+  })
+}
 ```
 Наша "статическая" страница стала уже слегка "динамической". Любуемся результатом по адресу <http://localhost:3000/home>.
 
@@ -711,23 +711,23 @@ EJS нужно подключить к приложению в app.js
 
 package.json:
 ```javascript
-    {
-        "name": "node-demo-app"
-      , "version": "0.0.1"
-      , "scripts": {
-        "start": "node server.js"
-      }
-      , "dependencies": {
-          "express": "3.0.1"
-        , "ejs": "0.8.3"
-        , "ejs-locals": "0.2.5"
-      }
-      , "devDependencies": {
-          "mocha": "1.7.0"
-        , "should": "1.2.1"
-        , "supertest": "0.4.0"
-      }
-    }
+{
+    "name": "node-demo-app"
+  , "version": "0.0.1"
+  , "scripts": {
+    "start": "node server.js"
+  }
+  , "dependencies": {
+      "express": "3.0.1"
+    , "ejs": "0.8.3"
+    , "ejs-locals": "0.2.5"
+  }
+  , "devDependencies": {
+      "mocha": "1.7.0"
+    , "should": "1.2.1"
+    , "supertest": "0.4.0"
+  }
+}
 ```
 Инсталируем:
 
@@ -735,23 +735,23 @@ package.json:
 
 Добавляем в приложение app.js:
 ```javascript
-    var express = require('express')
-      , ejsLocals = require('ejs-locals')
-      , app = express()
-      , pages = require(__dirname + '/controllers/pages')
-     
-    // configuration settings 
-    app.engine('ejs', ejsLocals)
-    app.set('views', __dirname + '/views')
-    app.set('view engine', 'ejs')
-    app.use(express.static(__dirname + '/public'))
-    
-    // mount routes
-    app.get('/', function (req, res) { res.redirect('home') })
-    app.get('/home', pages.home)
-    app.get('/about', pages.about)
-    
-    module.exports = app
+var express = require('express')
+  , ejsLocals = require('ejs-locals')
+  , app = express()
+  , pages = require(__dirname + '/controllers/pages')
+ 
+// configuration settings 
+app.engine('ejs', ejsLocals)
+app.set('views', __dirname + '/views')
+app.set('view engine', 'ejs')
+app.use(express.static(__dirname + '/public'))
+
+// mount routes
+app.get('/', function (req, res) { res.redirect('home') })
+app.get('/home', pages.home)
+app.get('/about', pages.about)
+
+module.exports = app
 ```
 Создаем layout:
 
@@ -759,16 +759,16 @@ package.json:
 
 layout.ejs:
 ```html
-    <!doctype html>
-    <html>
-    <head>
-      <meta charset="utf-8">
-      <title><%= title %></title>
-    </head>
-    <body>
-      <%- body -%>
-    </body>
-    </html>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <%- body -%>
+</body>
+</html>
 ```
 Этот файл будет общим каркасом для страниц, а конкретная вьюха будет рендериться на месте тега `<%- body -%>`.
 
@@ -776,9 +776,9 @@ layout.ejs:
 
 home.ejs и about.ejs:
 ```html
-    <% layout('../layout') -%>
-    <h1><%= title %></h1>
-    <p><%= message %></p>
+<% layout('../layout') -%>
+<h1><%= title %></h1>
+<p><%= message %></p>
 ```
 Внешне ничего не должно поменяться, чтобы убедиться в этом запустим tet-suite, а потом закоммитимся
 
@@ -797,50 +797,50 @@ home.ejs и about.ejs:
 
 layout.js:
 ```html
-    <!doctype html>
-    <html>
-    <head>
-      <meta charset="utf-8">
-      <title><%= title %></title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <link href="bootstrap/css/bootstrap.css" rel="stylesheet">
-      <style>
-        body {
-          padding-top: 60px;
-        }
-      </style>
-      <link href="bootstrap/css/bootstrap-responsive.css" rel="stylesheet">
-    
-      <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
-      <!--[if lt IE 9]>
-        <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-      <![endif]-->
-    </head>
-    
-    <body>
-    
-      <div class="navbar navbar-inverse navbar-fixed-top">
-        <div class="navbar-inner">
-          <div class="container">
-            <a class="brand" href="/">Node.js demo app</a>
-            <div class="nav-collapse collapse">
-              <ul class="nav">
-                <li class="<%= route == '/home' && 'active' || '' %>"><a href="/home">Home</a></li>
-                <li class="<%= route == '/about' && 'active' || '' %>"><a href="/about">About</a></li>
-              </ul>
-            </div>
-          </div>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="bootstrap/css/bootstrap.css" rel="stylesheet">
+  <style>
+    body {
+      padding-top: 60px;
+    }
+  </style>
+  <link href="bootstrap/css/bootstrap-responsive.css" rel="stylesheet">
+
+  <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+  <!--[if lt IE 9]>
+    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+</head>
+
+<body>
+
+  <div class="navbar navbar-inverse navbar-fixed-top">
+    <div class="navbar-inner">
+      <div class="container">
+        <a class="brand" href="/">Node.js demo app</a>
+        <div class="nav-collapse collapse">
+          <ul class="nav">
+            <li class="<%= route == '/home' && 'active' || '' %>"><a href="/home">Home</a></li>
+            <li class="<%= route == '/about' && 'active' || '' %>"><a href="/about">About</a></li>
+          </ul>
         </div>
       </div>
-    
-      <div class="container">
-        <%- body -%>
-      </div>
-      
-      <script src="http://code.jquery.com/jquery-latest.js"></script>
-      <script src="bootstrap/js/bootstrap.js"></script>
-    </body>
-    </html>
+    </div>
+  </div>
+
+  <div class="container">
+    <%- body -%>
+  </div>
+  
+  <script src="http://code.jquery.com/jquery-latest.js"></script>
+  <script src="bootstrap/js/bootstrap.js"></script>
+</body>
+</html>
 ```
 Чтобы добавить в шаблон переменную `route`, которую мы используем для подсветки ссылки на текущую страницу, добавим немножко кода в app.js.
 ```javascript
