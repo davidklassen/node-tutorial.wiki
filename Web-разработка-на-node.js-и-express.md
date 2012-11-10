@@ -414,7 +414,7 @@ describe('Truth', function () {
 ```
 и запустим его
 
-    $ ./node_modules/.bin/mocha --require should --reporter spec tests
+    $ ./node_modules/.bin/mocha --require should --reporter spec tests/test.js
 
 Вполне естественно, что такой тест пройдет, так что заменим его на что-то неработающее
 ```javascript
@@ -463,14 +463,16 @@ REPORTER=spec
 TESTS=$(shell find ./tests -type f -name "*.js")
 
 test:
-	@./node_modules/.bin/mocha \
+	@NODE_ENV=test ./node_modules/.bin/mocha \
 		--require should \
 		--reporter $(REPORTER) \
 		$(TESTS)
 		
 .PHONY: test
 ```
-Обращаю внимание на то, что отступы после названия таска должны быть сделаны табами, а не пробелами. Теперь test-suite можно запускать коммандой
+Традиционно make использовался для сборки проекта, но его удобно использовать и в целом для автоматизации рутинных задач. Об использовании Makefile читайте [здесь](http://mrbook.org/tutorials/make/). Обращаю внимание на то, что отступы после названия таска должны быть сделаны табами, а не пробелами. 
+
+Теперь test-suite можно запускать коммандой:
 
     $ make test
 
