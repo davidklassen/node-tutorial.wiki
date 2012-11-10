@@ -10,14 +10,14 @@
         * [1.1.1 Установка git](#git-install)
         * [1.1.2 Установка node.js и npm](#node-install)
         * [1.1.3 Среда разработки](#ide)
-        * [1.1.4 Express и первое приложение](#hello-world)
+        * [1.1.4 Express и первое приложение](#first-app)
     * [1.2 Система контроля версий](#version-control)
         * [1.2.1 Настройка git](#git-setup)
         * [1.2.2 Работа с git](#git-workflow)
-        * [1.2.3 github](#github)
+        * [1.2.3 GitHub](#github)
     * [1.3 Разворачиваем приложение](#deploying)
         * [1.3.1 Настройка Heroku](#heroku-setup)
-        * [1.3.2 Разворачиваем приложение](#deploy-hello-world)
+        * [1.3.2 Размещаем приложение на heroku](#deploy-hello-world)
 
 * ####[Глава 2. Статические страницы](#static-pages)
     * [2.1 Model-View-Controller (MVC)](#mvc)
@@ -87,7 +87,7 @@
 
 Тут каждый волен выбирать по своему вкусу, лично меня вполне устраивает gedit с установленным набором плагинов [gmate](https://github.com/gmate/gmate/). Вполне подходят Netbeans или Webstorm.
 
-####<a name="hello-world">1.1.4 Express и первое приложение</a>
+####<a name="first-app">1.1.4 Express и первое приложение</a>
 
 Теперь пришло время познакомиться с фреймворком [express](http://expressjs.com/). Фреймворк очень простой, и вполне приемлемо документированный. Единственный неудобный момент - это то, что мы будем использовать бета версию 3.0.x а документация на официальном сайте написана для 2.x, так что советую иметь под рукой [migration guide](https://github.com/visionmedia/express/wiki/Migrating-from-2.x-to-3.x)
 
@@ -144,7 +144,7 @@ Git настроен и можно размещать наше приложен�
     $ git add .
     $ git ci -m "Initial commit"
 
-####<a name="github">1.2.3 github</a>
+####<a name="github">1.2.3 GitHub</a>
 
 После размещения кода проекта в репозитории пришло время выложить проект на [GitHub](http://github.com/). GitHub - это социальная сеть и хостинг для проектов. Огромное число opensource проектов хостится на гитхабе, так что если вы там еще не зарегистрированы - самое время [сделать это](http://github.com/signup/free). 
 
