@@ -201,7 +201,7 @@ Git настроен и можно размещать наше приложен�
 Теперь наше окружение полностью готов к выкладке на хостинг. Размещение node.js проекта на Heroku требует еще нескольких действий, вы можете почитать об этом в [документации](https://devcenter.heroku.com/articles/nodejs) или просто выполнить инструкции.
 
 В файле package.json нашего проекта, нужно указать версии ноды и npm, package.json должен выглядеть так:
-
+```javascript
     {
       "name": "application-name",
       "version": "0.0.1",
@@ -218,7 +218,7 @@ Git настроен и можно размещать наше приложен�
         "npm": "1.1.x"
       }
     }
-
+```
 Теперь в корне проекта создаем файл Procfile:
 
     $ echo 'web: node app.js'  > Procfile
@@ -270,7 +270,7 @@ Git настроен и можно размещать наше приложен�
 ####<a name="package.json">2.2.1 package.json</a>
 
 Для того чтобы воспользоваться всеми прелестями, которые нам может предоставить npm (зачем, что это такое  и ссылка), мы создадим в корневой лиректории нашего проекта файлик package.json:
-
+```javascript
     {
         "name": "node-demo-app"
       , "version": "0.0.1"
@@ -281,7 +281,7 @@ Git настроен и можно размещать наше приложен�
         "express": "3.0.1"
       }
     }
-
+```
 TODO: Описание полей и ссылка на доки по package.json
 
 Теперь можно выполнить
@@ -293,7 +293,7 @@ TODO: Описание полей и ссылка на доки по package.jso
 ####<a name="hello-world">2.2.2 Hello, World!</a>
 
 Основной файл назовем server.js:
-
+```javascript
     var express = require('express')
       , app = express()
       , port = process.env.PORT || 3000
@@ -305,7 +305,7 @@ TODO: Описание полей и ссылка на доки по package.jso
     app.listen(port, function () {
       console.log('Listening on port ', port)
     })
-
+```
 Для того, чтобы полюбоваться результатом нашего труда, есть два способа:
 
     $ node server.js
@@ -353,7 +353,7 @@ Express пока не диктует строгой структуры для ф
 ###<a name="tests">2.3 Тестирование приложения</a>
 
 О том что такое TDD и зачем нужно писать тесты вы наверняка уже слышали, а если нет, то можете прочитать об этом здесь .... В этом учебнике, для тестирования приложения мы воспользуемся подходом который называется BDD (behavior-driven development). В тестах мы будем описывать предполагаемое поведение приложения. Сами тесты разделим на две категории: integration тесты - они будут имитировать поведение пользователя и тестировать систему целиком, и unit тесты - для тестирования отдельных модулей приложения. В качестве фреймворков мы будем использовать библиотеки Mocha (читается как мокка, кофе-мокка :)), should.js, и supertest. Mocha служит для организации описаний тест-кейсов, should.js предоставляет синтаксис для осуществления различных проверок, а supertest - это надстройка над простеньким http-клиентом, которая позволяет проверять результаты http-запросов. Для подключения библиотек сделаем необходимые изменения в package.json
-
+```javascript
     {
         "name": "node-demo-app"
       , "version": "0.0.1"
@@ -369,7 +369,7 @@ Express пока не диктует строгой структуры для ф
         , "supertest": "0.4.0"
       }
     }
-
+```
 Зависимости мы разместили в разделе "devDependencies", так как нет никакой необходимости тащить эти библиотеки на продакшн сервер. Для установки библиотек выполняем
 
     $ npm install
@@ -380,7 +380,7 @@ Express пока не диктует строгой структуры для ф
     $ touch tests/test.js
 
 В test.js положим такой тест
-
+```javascript
     describe('Truth', function () {
       it('should be true', function () {
         true.should.be.true
@@ -390,25 +390,25 @@ Express пока не диктует строгой структуры для ф
         true.should.not.be.false
       })
     })
-
+```
 и запустим его
 
     $ ./node_modules/.bin/mocha --require should --reporter spec tests
 
 Вполне естественно, что такой тест пройдет, так что заменим его на что-то неработающее
-
+```javascript
     describe('foo variable', function () {
       it('should equal bar', function () {
         foo.should.equal('bar')
       })
     })
-
+```
 запускаем
 
     $ ./node_modules/.bin/mocha --require should --reporter spec tests
 
 и видим, что тесты не прошли, придется чинить код, добавляем объявление переменной
-
+```javascript
     var foo = 'bar'
     
     describe('foo variable', function () {
@@ -416,7 +416,7 @@ Express пока не диктует строгой структуры для ф
         foo.should.equal('bar')
       })
     })
-
+```
 запускаем
 
     $ ./node_modules/.bin/mocha --require should --reporter spec tests
@@ -437,7 +437,7 @@ Express пока не диктует строгой структуры для ф
     $ touch Makefile
 
 Содержимое Makefile:
-
+```shell
     REPORTER=spec
     TESTS=$(shell find ./tests -type f -name "*.js")
     
@@ -448,7 +448,7 @@ Express пока не диктует строгой структуры для ф
     		$(TESTS)
     		
     .PHONY: test
-
+```
 Обращаю внимание на то, что отступы после названия таска должны быть сделаны табами, а не пробелами. Теперь test-suite можно запускать коммандой
 
     $ make test
@@ -458,7 +458,7 @@ Express пока не диктует строгой структуры для ф
     $ touch app.js
 
 app.js:
-
+```javascript
     var express = require('express')
       , app = express()
     
@@ -468,19 +468,19 @@ app.js:
     })
     
     module.exports = app
-
+```
 TODO: Написать про систему модулей в node.js
 
 server.js заменяем на
-
+```javascript
     var app = require(__dirname + '/app')
     
     app.listen(3000, function () {
       console.log('Listening on port ', 3000)
     })
-
+```
 Для того, чтобы проверить корректность http запроса напишем в test.js следующий код
-
+```javascript
     var request = require('supertest')
       , app = require(__dirname + '/../app')
       
@@ -491,7 +491,7 @@ server.js заменяем на
            .expect(/Hello, Express!/, done)
       })
     })
-
+```
 В этом тесте мы проверяем, что сервер отвечает нам строчкой "Hello, Express!". Так как вместо этого сервер отвечает "Hello, World!", тест упадет. Важный момент, на который нужно обратить внимание, запросы к http серверу происходят асинхронно, по-этому нам нужно будет назначить callback на завешение теста. Mocha предоставляет такую возможность с помощью функции done, которую можно опционально передать в функцию с тест-кейсом. Чтобы тест прошел, нужно заменить строчку "Hello, World!" на "Hello, Express!" в файле app.js и выполнить `make test`.
 
 С тестами мы разобрались, так что удаляем тестовый тест
@@ -507,7 +507,7 @@ server.js заменяем на
 ###<a name="static-pages-sub">2.4 Статические страницы</a>
 
 Конечно статические страницы можно сделать по настоящему статическими, то есть разместить файл к примеру index.html со следующим содержанием:
-
+```html
     <!doctype html>
     <html>
     <head>
@@ -518,9 +518,9 @@ server.js заменяем на
       <h1>Hello, World!</h1>
     </body>
     </html>
-
+```
 в директории public, и научить приложение отдавать его как статику. Делается это с помощью добавления строчки `app.use(express.static(__dirname + '/public'))` в app.js
-
+```javascript
     var express = require('express')
       , app = express()
       
@@ -531,7 +531,7 @@ server.js заменяем на
     })
     
     module.exports = app
-
+```
 Все файлы в директории /public после этого будут отдаваться как статика <http://localhost:3000/index.html>. Но нам это не очень интересно, так что стираем ненужный index.html
 
     $ rm public/index.html
@@ -546,7 +546,7 @@ server.js заменяем на
     $ touch tests/integration/pages.js
 
 pages.js:
-
+```javascript
     var request = require('supertest')
       , app = require(__dirname + '/../../app')
       
@@ -574,7 +574,7 @@ pages.js:
         })
       })
     })
-
+```
 Тут мы описали такие сценарии:
   
   * GET '/' должен редиректить на '/home'
@@ -593,13 +593,13 @@ pages.js:
     $ touch controllers/pages.js
 
 В этом контроллере создадим экшн, который будет отдавать нам домашнюю страничку приложения
-
+```javascript
     exports.home = function (req, res) {
       res.send('Home page')
     }
-
+```
 Теперь подключим контроллер страниц, экшн примонтируем к пути '/home', а для пути '/' настроим редирект на '/home' в app.js
-
+```javascript
     var express = require('express')
       , app = express()
       , pages = require(__dirname + '/controllers/pages') 
@@ -612,17 +612,17 @@ pages.js:
     app.get('/home', pages.home)
     
     module.exports = app
-
+```
 Запускаем тесты, если мы все сделали правильно, они должны пройти.
 
     $ make test
 
-При попытке зайти на http://localhost:3000/ нас теперь перекинет на страничку home. С контроллером разобрались, теперь возьмемся за вьюхи.
+При попытке зайти на <http://localhost:3000/> нас теперь перекинет на страничку home. С контроллером разобрались, теперь возьмемся за вьюхи.
 
 ####<a name="templates-and-views">2.4.2 Шаблонизация и Views</a>
 
 Express в качестве движка дял шаблонизации позоляет подключать разные бибилотеки, такие как ..placeholder.. Мы воспользуемся ejs т.к. как ее синтаксис приближен к html и возможно привычен большинству. Для этого в package.json добавим зависимость "ejs": "0.8.3"
-
+```javascript
     {
         "name": "node-demo-app"
       , "version": "0.0.1"
@@ -639,13 +639,13 @@ Express в качестве движка дял шаблонизации поз�
         , "supertest": "0.4.0"
       }
     }
-
+```
 И выполним
 
     $ npm install
 
 EJS нужно подключить к приложению в app.js
-
+```javascript
     var express = require('express')
       , app = express()
       , pages = require(__dirname + '/controllers/pages')
@@ -660,14 +660,14 @@ EJS нужно подключить к приложению в app.js
     app.get('/home', pages.home)
     
     module.exports = app
-
+```
 Шаблоны мы будем хранить в директории '/views' с поддиректорией для каждого контроллера и начнем с шаблона для страницы home
 
     $ mkdir -p views/pages
     $ touch views/pages/home.ejs
 
 В этом файле можно разместить шаблон для странички и использовать переменные, которые туда передаст контроллер, например
-
+```html
     <!doctype html>
     <html>
     <head>
@@ -679,16 +679,16 @@ EJS нужно подключить к приложению в app.js
       <p><%= message %></p>
     </body>
     </html>
-
+```
 В данном случае используются переменные `title` и `message`. И поменяем экшн home в контроллере pages
-
+```javascript
     exports.home = function (req, res) {
       res.render('pages/home', {
           title: 'Home page'
         , message: 'This is the "home" action of "pages" controller'
       })
     }
-
+```
 Наша "статическая" страница стала уже слегка "динамической". Любуемся результатом по адресу <http://localhost:3000/home>.
 
 В принципе в этот момент было бы неплохо закомититься, предварительно прогнав тесты и убедившись, что наши улучшения ничего не поломали. Вообще это нужно принять за правило, перед коммитом всегда прогоняем test-suite.
@@ -710,7 +710,7 @@ EJS нужно подключить к приложению в app.js
 Как вы могли заметить, в наших вьюшках дублируется код и хотелось бы устранить этот недочет. Для этого создадим layout с базовым каркасом страницы. К сожалению ejs пока что не поддерживает layout-ы, но существует библиотека ejs-locals, которая добавляет этот функционал в шаблонизатор. Подключаем её в проект.
 
 package.json:
-
+```javascript
     {
         "name": "node-demo-app"
       , "version": "0.0.1"
@@ -728,13 +728,13 @@ package.json:
         , "supertest": "0.4.0"
       }
     }
-
+```
 Инсталируем:
 
     $ npm install
 
 Добавляем в приложение app.js:
-
+```javascript
     var express = require('express')
       , ejsLocals = require('ejs-locals')
       , app = express()
@@ -752,13 +752,13 @@ package.json:
     app.get('/about', pages.about)
     
     module.exports = app
-
+```
 Создаем layout:
 
     $ touch views/layout.ejs
 
 layout.ejs:
-
+```html
     <!doctype html>
     <html>
     <head>
@@ -769,17 +769,17 @@ layout.ejs:
       <%- body -%>
     </body>
     </html>
-
+```
 Этот файл будет общим каркасом для страниц, а конкретная вьюха будет рендериться на месте тега `<%- body -%>`.
 
 Теперь можно убрать лишний код из шаблонов home.ejs и about.ejs. Сейчас они идентичны и мы могли бы воспользоваться одним шаблоном для обоих экшнов, но как правило разные страницы имеют разный код так что представим себе, что он различается.
 
 home.ejs и about.ejs:
-
+```html
     <% layout('../layout') -%>
     <h1><%= title %></h1>
     <p><%= message %></p>
-
+```
 Внешне ничего не должно поменяться, чтобы убедиться в этом запустим tet-suite, а потом закоммитимся
 
     $ make test
@@ -796,7 +796,7 @@ home.ejs и about.ejs:
 Теперь воспользуемся шаблоном Bootstrap starter template и сделаем layout на его основе:
 
 layout.js:
-
+```html
     <!doctype html>
     <html>
     <head>
@@ -841,33 +841,33 @@ layout.js:
       <script src="bootstrap/js/bootstrap.js"></script>
     </body>
     </html>
-
+```
 Чтобы добавить в шаблон переменную `route`, которую мы используем для подсветки ссылки на текущую страницу, добавим немножко кода в app.js.
+```javascript
+var express = require('express')
+  , ejsLocals = require('ejs-locals')
+  , app = express()
+  , pages = require(__dirname + '/controllers/pages')
 
-    var express = require('express')
-      , ejsLocals = require('ejs-locals')
-      , app = express()
-      , pages = require(__dirname + '/controllers/pages')
-     
-    // configuration settings 
-    app.engine('ejs', ejsLocals)
-    app.set('views', __dirname + '/views')
-    app.set('view engine', 'ejs')
-    app.use(express.static(__dirname + '/public'))
+// configuration settings 
+app.engine('ejs', ejsLocals)
+app.set('views', __dirname + '/views')
+app.set('view engine', 'ejs')
+app.use(express.static(__dirname + '/public'))
 
-    // set view locals
-    app.use(function (req, res, next) {
-      app.locals.route = req.url
-      next()
-    })
-    
-    // mount routes
-    app.get('/', function (req, res) { res.redirect('home') })
-    app.get('/home', pages.home)
-    app.get('/about', pages.about)
-    
-    module.exports = app
+// set view locals
+app.use(function (req, res, next) {
+  app.locals.route = req.url
+  next()
+})
 
+// mount routes
+app.get('/', function (req, res) { res.redirect('home') })
+app.get('/home', pages.home)
+app.get('/about', pages.about)
+
+module.exports = app
+```
 Выполняем стандартную процедуру:
 
     $ make test
@@ -884,27 +884,27 @@ layout.js:
 ####<a name="deploy-static-pages">2.4.4 Деплой на Heroku</a>
 
 Мы уже разворачивали приложение в первой главе, так что просто повторим процесс. Добавляем версии node.js и npm в package.json:
-
-    {
-        "name": "node-demo-app"
-      , "version": "0.0.1"
-      , "scripts": { "start": "node server.js" }
-      , "dependencies": {
-          "express": "3.0.1"
-        , "ejs": "0.8.3"
-        , "ejs-locals": "0.2.5"
-      }
-      , "devDependencies": {
-          "mocha": "1.7.0"
-        , "should": "1.2.1"
-        , "supertest": "0.4.0"
-      }
-      , "engines": {
-          "node": "0.8.x"
-        , "npm": "1.1.x"
-      }
-    }
-
+```javascript
+{
+    "name": "node-demo-app"
+  , "version": "0.0.1"
+  , "scripts": { "start": "node server.js" }
+  , "dependencies": {
+      "express": "3.0.1"
+    , "ejs": "0.8.3"
+   , "ejs-locals": "0.2.5"
+  }
+  , "devDependencies": {
+      "mocha": "1.7.0"
+    , "should": "1.2.1"
+    , "supertest": "0.4.0"
+  }
+  , "engines": {
+      "node": "0.8.x"
+    , "npm": "1.1.x"
+  }
+}
+```
 Создаем Procfile:
 
     $ echo 'web: node server.js'  > Procfile
