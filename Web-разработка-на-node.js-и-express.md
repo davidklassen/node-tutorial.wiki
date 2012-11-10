@@ -476,32 +476,40 @@ test:
 
     $ make test
 
-Попробуем потестировать http запросы. Для того чтобы сделать тестирование более удобным проведем небольшой рефакторинг кода и вынесем приложение express из файла server.js в отдельный модуль app.js
+Попробуем потестировать http запросы. Для того чтобы сделать тестирование более удобным проведем небольшой рефакторинг кода и вынесем приложение express из файла server.js в отдельный модуль app/main.js, а также создадим файл app.js который будет этот модуль экспортировать. Сейчас это может выглядеть нецелесообразным, но такой способ организации кода нам пригодится, когда мы будем проверять покрытие кода тестами.
 
-    $ touch app.js
-
-app.js:
+    $ touch app/main.js
+    
+app/main.js:
 ```javascript
 var express = require('express')
   , app = express()
-
-// mount routes
+  
 app.get('/', function (req, res) {
   res.send('Hello, World!')
 })
 
 module.exports = app
 ```
-TODO: Написать про систему модулей в node.js
+    $ touch app.js
+
+app.js:
+```javascript
+module.exports = require(__dirname + '/app/main')
+```
 
 server.js заменяем на
 ```javascript
 var app = require(__dirname + '/app')
+  , port = process.env.PORT || 3000
 
-app.listen(3000, function () {
+app.listen(port, function () {
   console.log('Listening on port ', 3000)
 })
 ```
+
+Для того чтобы понять как работают модули node.js, а также что означают `require` и `module.exports` читаем [документацию](http://nodejs.org/docs/latest/api/modules.html)
+
 Для того, чтобы проверить корректность http запроса напишем в test.js следующий код
 ```javascript
 var request = require('supertest')
@@ -516,6 +524,10 @@ describe('GET /', function () {
 })
 ```
 В этом тесте мы проверяем, что сервер отвечает нам строчкой "Hello, Express!". Так как вместо этого сервер отвечает "Hello, World!", тест упадет. Важный момент, на который нужно обратить внимание, запросы к http серверу происходят асинхронно, по-этому нам нужно будет назначить callback на завешение теста. Mocha предоставляет такую возможность с помощью функции done, которую можно опционально передать в функцию с тест-кейсом. Чтобы тест прошел, нужно заменить строчку "Hello, World!" на "Hello, Express!" в файле app.js и выполнить `make test`.
+    
+####<a name="2.3.2">2.3.2 Покрытие кода тестами</a>
+
+TODO: ...
 
 С тестами мы разобрались, так что удаляем тестовый тест
 
@@ -526,10 +538,6 @@ describe('GET /', function () {
     $ git add .
     $ git ci -m "Added testing framework"
     $ git push
-    
-####<a name="2.3.2">2.3.2 Покрытие кода тестами</a>
-
-TODO: ...
 
 ###<a name="2.4">2.4 Статические страницы</a>
 
