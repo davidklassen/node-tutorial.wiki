@@ -299,6 +299,10 @@ package.json:
 ####<a name="2.2.2">2.2.2 Hello, World!</a>
 
 Основной файл назовем server.js:
+
+    $ touch server.js
+
+server.js:
 ```javascript
 var express = require('express')
   , app = express()
