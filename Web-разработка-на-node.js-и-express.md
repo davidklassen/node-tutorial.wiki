@@ -76,7 +76,7 @@
 
 ####<a name="1.1.2">1.1.2 Установка node.js и npm</a>
 
-Теперь пришло время поставить последнюю стабильню версию node.js (на текущий момент это 0.8.1) и npm (установщик пакетов для node). 
+Теперь пришло время поставить последнюю стабильню версию node.js и npm (установщик пакетов для node). 
 
 Инструкции по установке разных ОС можно найти [здесь](https://github.com/joyent/node/wiki/Installation)
 
@@ -95,7 +95,7 @@
 
 ####<a name="1.1.4">1.1.4 Express и первое приложение</a>
 
-Теперь пришло время познакомиться с фреймворком [express](http://expressjs.com/). Фреймворк очень простой, и вполне приемлемо документированный. Единственный неудобный момент - это то, что мы будем использовать бета версию 3.0.x а документация на официальном сайте написана для 2.x, так что советую иметь под рукой [migration guide](https://github.com/visionmedia/express/wiki/Migrating-from-2.x-to-3.x)
+Теперь пришло время познакомиться с фреймворком [express](http://expressjs.com/). Фреймворк очень простой, и вполне приемлемо документированный.
 
 Устанавливаем express глобально:
 
@@ -440,7 +440,7 @@ describe('foo variable', function () {
 ```
 запускаем
 
-    $ ./node_modules/.bin/mocha --require should --reporter spec tests
+    $ ./node_modules/.bin/mocha --require should --reporter spec tests/test.js
 
 и видим что код рабочий.
 
@@ -529,7 +529,63 @@ describe('GET /', function () {
     
 ####<a name="2.3.2">2.3.2 Покрытие кода тестами</a>
 
-TODO: ...
+В принципе, этот параграф можно пропустить, так как на процесс написания тестового приложения он никак не влияет, но отчет о покрытии кода тестами будет приятным дополнением к нашему test-suite.
+
+Чтобы выяснить насколько полно наш код [покрыт](http://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5_%D0%BA%D0%BE%D0%B4%D0%B0) тестами, потребуется еще один инструмент, он называется [jscoverage](https://github.com/visionmedia/node-jscoverage). Его придется скомпилировать. Так что если у вас еще не установлен компилятор, стоит его поставить:
+
+    $ sudo apt-get install g++
+    
+После чего устанавливаем jscoverage:
+
+    $ cd /tmp
+    $ git clone git://github.com/visionmedia/node-jscoverage.git
+    $ cd node-jscoverage
+    $ ./configure && make 
+    $ sudo make install
+    
+Вернемся в директорию проекта:
+
+    $ cd ~/projects/node-tutorial/node-demo-app/
+    
+Нам потребуется внести некоторые изменения в Makefile и app.js чтобы иметь возможность генерировать отчеты о покрытии.
+
+Makefile:
+```shell
+REPORTER=spec
+TESTS=$(shell find ./tests -type f -name "*.js")
+
+test:
+	@NODE_ENV=test ./node_modules/.bin/mocha \
+		--require should \
+		--reporter $(REPORTER) \
+		$(TESTS)
+		
+test-cov: app-cov
+	@APP_COV=1 $(MAKE) --quiet test REPORTER=html-cov > coverage.html
+	
+app-cov:
+	@jscoverage app app-cov
+		
+.PHONY: test
+```
+app.js:
+```javascript
+module.exports = process.env.APP_COV
+  ? require(__dirname + '/app-cov/main') 
+  : require(__dirname + '/app/main')
+```
+Мы добавили таск test-cov в Makefile так что теперь для генерации отчета coverage.js достаточно будет запустить `make test-cov`. Изменения в app.js связаны с тем, что для генерации отчета используется инструментированная копия приложения, которую генерирует jscoverage. То есть мы проверяем переменную окружения `APP_COV` и если она установлена загружаем приложение из директории /app-cov, а если нет, то берем обычную версию из /app.
+
+Генерируем отчет:
+
+    $ make test-cov
+    
+Должен появиться файл coverage.html, который можно открыть в браузере.
+
+Осталось добавить в .gitignore app-cov и coverage.html:
+
+    $ echo 'app-cov' >> .gitignore
+    $ echo 'coverage.html' >> .gitignore
 
 С тестами мы разобрались, так что удаляем тестовый тест
 
